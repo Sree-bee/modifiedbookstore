@@ -1,0 +1,53 @@
+<link rel="stylesheet" type="text/css" href="styles.css">
+<h2 id="registertitle">Register</h2>
+<form id="registrationForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required><br><br>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required><br><br>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required><br><br>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required><br><br>
+    <input class="registerbutton" type="submit" value="Register">
+</form>
+
+<script>
+    document.getElementById('registrationForm').onsubmit = function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!name || !email || !username || !password) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        // Email must end with .com
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[cC][oO][mM]$/;
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address ending with .com.");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("Password must be at least 6 characters long.");
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        if (users.some(u => u.username === username)) {
+            alert("Username already exists. Please choose another.");
+            return;
+        }
+        users.push({ name, email, username, password });
+        localStorage.setItem('users', JSON.stringify(users));
+
+        alert("Registration successful!");
+        document.getElementById('registrationForm').reset();
+        window.location.href = "login.html"; 
+    };
+</script>

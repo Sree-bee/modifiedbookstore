@@ -1,0 +1,28 @@
+<link rel="stylesheet" type="text/css" href="styles.css">
+<div class="users-container">
+  <h2 class="users-title">Registered Users</h2>
+  <table id="usersTable" class="users-table">
+      <thead>
+          <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Username</th>
+          </tr>
+      </thead>
+      <tbody>
+      </tbody>
+  </table>
+</div>
+<script>
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    const tbody = document.querySelector('#usersTable tbody');
+    if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#888; font-size:18px;">No registered users found.</td></tr>';
+    } else {
+        users.forEach(user => {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td>${user.name}</td><td>${user.email}</td><td>${user.username}</td>`;
+            tbody.appendChild(row);
+        });
+    }
+</script>
